@@ -28,6 +28,11 @@ public class ResourceNotFoundException extends RuntimeException
 	@Serial
 	private static final long serialVersionUID = 9203612830248772991L;
 
+	public ResourceNotFoundException( String requestPath )
+	{
+		super( format( "No handler found for /%s", requestPath ) );
+	}
+
 	public ResourceNotFoundException( String httpMethod, String requestPath )
 	{
 		super( format( "No handler found for %s /%s", httpMethod, requestPath ) );

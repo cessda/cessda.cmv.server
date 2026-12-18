@@ -46,6 +46,15 @@ import java.util.List;
 @Configuration
 public class DocumentationConfiguration implements WebMvcConfigurer
 {
+	// Latest profile constants
+	public static final String CDC_DDI_25_LATEST = "3.2.0";
+	public static final String CDC_DDI_122_LATEST = "3.1.0";
+	public static final String CDC_DDI_33_LATEST = "3.0.0";
+	public static final String CDC_DDI_32_LATEST = "3.0.0";
+	public static final String CDC_DDI_26_LATEST = "3.0.0";
+	public static final String EQB_DDI_25_LATEST = "2.0.0";
+	public static final String EQB_DDI_32_LATEST = "0.2.0";
+
 	@Override
 	public void addResourceHandlers( ResourceHandlerRegistry registry )
 	{
@@ -62,7 +71,14 @@ public class DocumentationConfiguration implements WebMvcConfigurer
 				Resource resource = super.resolveResource( request, requestPath, locations, chain );
 				if ( resource == null )
 				{
-					throw new ResourceNotFoundException( request.getMethod(), requestPath );
+					if (request != null)
+					{
+						throw new ResourceNotFoundException(request.getMethod(), requestPath);
+					}
+					else
+					{
+						throw new ResourceNotFoundException(requestPath);
+					}
 				}
 				return resource;
 			}
@@ -80,6 +96,9 @@ public class DocumentationConfiguration implements WebMvcConfigurer
 				.addResolver( pathResourceResolver );
 	}
 
+	/**
+	 * Setup redirects for the documentation and the latest version of the DDI profiles.
+	 */
 	@Override
 	public void addViewControllers( ViewControllerRegistry registry )
 	{
@@ -88,30 +107,30 @@ public class DocumentationConfiguration implements WebMvcConfigurer
 		registry.addRedirectViewController( "/documentation/", "/documentation" );
 
 		// CDC profile redirects
-		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile.xml", "/profiles/cdc/ddi-1.2.2/3.1.0/profile.xml" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile.html", "/profiles/cdc/ddi-1.2.2/3.1.0/profile.html" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile-mono.xml", "/profiles/cdc/ddi-1.2.2/3.1.0/profile-mono.xml" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile-mono.html", "/profiles/cdc/ddi-1.2.2/3.1.0/profile-mono.html" );
+		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile.xml", "/profiles/cdc/ddi-1.2.2/" + CDC_DDI_122_LATEST + "/profile.xml");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile.html", "/profiles/cdc/ddi-1.2.2/" + CDC_DDI_122_LATEST + "/profile.html");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile-mono.xml", "/profiles/cdc/ddi-1.2.2/" + CDC_DDI_122_LATEST + "/profile-mono.xml");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-1.2.2/latest/profile-mono.html", "/profiles/cdc/ddi-1.2.2/" + CDC_DDI_122_LATEST + "/profile-mono.html");
 
-		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile.xml", "/profiles/cdc/ddi-2.5/3.1.0/profile.xml" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile.html", "/profiles/cdc/ddi-2.5/3.1.0/profile.html" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile-mono.xml", "/profiles/cdc/ddi-2.5/3.1.0/profile-mono.xml" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile-mono.html", "/profiles/cdc/ddi-2.5/3.1.0/profile-mono.html" );
+		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile.xml", "/profiles/cdc/ddi-2.5/" + CDC_DDI_25_LATEST + "/profile.xml");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile.html", "/profiles/cdc/ddi-2.5/" + CDC_DDI_25_LATEST + "/profile.html");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile-mono.xml", "/profiles/cdc/ddi-2.5/" + CDC_DDI_25_LATEST + "/profile-mono.xml");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-2.5/latest/profile-mono.html", "/profiles/cdc/ddi-2.5/" + CDC_DDI_25_LATEST + "/profile-mono.html");
 
-		registry.addRedirectViewController( "/profiles/cdc/ddi-2.6/latest/profile-mono.xml", "/profiles/cdc/ddi-2.6/2.1.0/profile-mono.xml" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-2.6/latest/profile-mono.html", "/profiles/cdc/ddi-2.6/2.1.0/profile-mono.html" );
+		registry.addRedirectViewController( "/profiles/cdc/ddi-2.6/latest/profile-mono.xml", "/profiles/cdc/ddi-2.6/" + CDC_DDI_26_LATEST + "/profile-mono.xml");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-2.6/latest/profile-mono.html", "/profiles/cdc/ddi-2.6/" + CDC_DDI_26_LATEST + "/profile-mono.html");
 
-		registry.addRedirectViewController( "/profiles/cdc/ddi-3.2/latest/profile.xml", "/profiles/cdc/ddi-3.2/3.0.0/profile.xml" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-3.2/latest/profile.html", "/profiles/cdc/ddi-3.2/3.0.0/profile.html" );
+		registry.addRedirectViewController( "/profiles/cdc/ddi-3.2/latest/profile.xml", "/profiles/cdc/ddi-3.2/" + CDC_DDI_32_LATEST + "/profile.xml");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-3.2/latest/profile.html", "/profiles/cdc/ddi-3.2/" + CDC_DDI_32_LATEST + "/profile.html");
 
-		registry.addRedirectViewController( "/profiles/cdc/ddi-3.3/latest/profile.xml", "/profiles/cdc/ddi-3.3/3.0.0/profile.xml" );
-		registry.addRedirectViewController( "/profiles/cdc/ddi-3.3/latest/profile.html", "/profiles/cdc/ddi-3.3/3.0.0/profile.html" );
+		registry.addRedirectViewController( "/profiles/cdc/ddi-3.3/latest/profile.xml", "/profiles/cdc/ddi-3.3/" + CDC_DDI_33_LATEST + "/profile.xml");
+		registry.addRedirectViewController( "/profiles/cdc/ddi-3.3/latest/profile.html", "/profiles/cdc/ddi-3.3/" + CDC_DDI_33_LATEST + "/profile.html");
 
 		// EQB profile redirects
-		registry.addRedirectViewController( "/profiles/eqb/ddi-2.5/latest/profile.xml", "/profiles/eqb/ddi-2.5/1.0.0/profile.xml" );
-		registry.addRedirectViewController( "/profiles/eqb/ddi-2.5/latest/profile.html", "/profiles/eqb/ddi-2.5/1.0.0/profile.html" );
-		registry.addRedirectViewController( "/profiles/eqb/ddi-3.2/latest/profile.xml", "/profiles/eqb/ddi-3.2/0.2.0/profile.xml" );
-		registry.addRedirectViewController( "/profiles/eqb/ddi-3.2/latest/profile.html", "/profiles/eqb/ddi-3.2/0.2.0/profile.html" );
+		registry.addRedirectViewController( "/profiles/eqb/ddi-2.5/latest/profile.xml", "/profiles/eqb/ddi-2.5/" + EQB_DDI_25_LATEST + "/profile.xml");
+		registry.addRedirectViewController( "/profiles/eqb/ddi-2.5/latest/profile.html", "/profiles/eqb/ddi-2.5/" + EQB_DDI_25_LATEST + "/profile.html");
+		registry.addRedirectViewController( "/profiles/eqb/ddi-3.2/latest/profile.xml", "/profiles/eqb/ddi-3.2/" + EQB_DDI_32_LATEST + "/profile.xml");
+		registry.addRedirectViewController( "/profiles/eqb/ddi-3.2/latest/profile.html", "/profiles/eqb/ddi-3.2/" + EQB_DDI_32_LATEST + "/profile.html");
 	}
 
 	@Override

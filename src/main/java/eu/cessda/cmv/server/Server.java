@@ -50,10 +50,15 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 
+import static eu.cessda.cmv.server.DocumentationConfiguration.*;
+
 @SpringBootApplication
 public class Server extends SpringBootServletInitializer
 {
-    private static final Logger log = LoggerFactory.getLogger( Server.class );
+	private static final Logger log = LoggerFactory.getLogger( Server.class );
+
+	private static final String PROFILE_XML = "/profile.xml";
+	private static final String PROFILE_MONO_XML = "/profile-mono.xml";
 
 	// Logging constants
 	public static final String NOT_LIST_RECORDS_RESPONSE = "\"{}\" is not a ListRecords response";
@@ -101,16 +106,14 @@ public class Server extends SpringBootServletInitializer
 
 		// Load latest version of CMV profiles, this helps keep the profile selector dropdown manageable
 		var resources = new Resource[] {
-		 	applicationContext.getResource( "classpath:static/profiles/cdc/ddi-1.2.2/3.1.0/profile.xml" ) ,
-			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-1.2.2/3.1.0/profile-mono.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.5/3.1.0/profile.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.5/3.1.0/profile-mono.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.6/2.1.0/profile.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.6/2.1.0/profile-mono.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-3.2/3.0.0/profile.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-3.3/3.0.0/profile.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/eqb/ddi-2.5/1.0.0/profile.xml" ),
-			applicationContext.getResource( "classpath:static/profiles/eqb/ddi-3.2/0.2.0/profile.xml" )
+			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.5/" + CDC_DDI_25_LATEST + PROFILE_XML),
+			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.5/" + CDC_DDI_25_LATEST + PROFILE_MONO_XML),
+			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.6/" + CDC_DDI_26_LATEST + PROFILE_XML),
+			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-2.6/" + CDC_DDI_26_LATEST + PROFILE_MONO_XML),
+			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-3.2/" + CDC_DDI_32_LATEST + PROFILE_XML),
+			applicationContext.getResource( "classpath:static/profiles/cdc/ddi-3.3/" + CDC_DDI_33_LATEST + PROFILE_XML),
+			applicationContext.getResource( "classpath:static/profiles/eqb/ddi-2.5/" + EQB_DDI_25_LATEST + PROFILE_XML),
+			applicationContext.getResource( "classpath:static/profiles/eqb/ddi-3.2/" + EQB_DDI_32_LATEST + PROFILE_XML)
 		};
 
 		var profiles = new ArrayList<UIProfile>(resources.length);
@@ -132,6 +135,7 @@ public class Server extends SpringBootServletInitializer
 	}
 
 	@Bean
+	@SuppressWarnings("java:S5122") // CORS is only configured for API endpoints
 	public CorsFilter corsFilter()
 	{
 		var corsConfiguration = new CorsConfiguration().applyPermitDefaultValues();
@@ -159,6 +163,9 @@ public class Server extends SpringBootServletInitializer
 			includedResourcesSet.remove( excluded );
 			log.debug( "\"{}\" excluded", excluded );
 		}
+
+		var localResource = applicationContext.getResources("classpath:/static/demo-documents/**/*.xml");
+		includedResourcesSet.addAll( Arrays.asList( localResource ) );
 
 		return List.copyOf( includedResourcesSet );
 	}
