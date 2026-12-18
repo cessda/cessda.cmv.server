@@ -59,6 +59,7 @@ public class ValidatorEngine
 			this.getClass().getResource("/static/schemas/codebook/2.6/codebook.xsd"),
 			this.getClass().getResource("/static/schemas/lifecycle/3.2/instance.xsd"),
 			this.getClass().getResource("/static/schemas/lifecycle/3.3/instance.xsd"),
+            this.getClass().getResource("/static/schemas/lifecycle/4.0/lifecycle40.xsd"),
 			this.getClass().getResource("/static/schemas/nesstar/Version1-2-2.xsd"),
 			this.getClass().getResource("/static/schemas/oai-pmh/OAI-PMH.xsd")
 		};
@@ -69,7 +70,7 @@ public class ValidatorEngine
 			.toArray(StreamSource[]::new);
 
 		// Construct schema objects from the XML schemas
-		var schema = SchemaFactory.newDefaultInstance().newSchema(sources);
+		var schema = SchemaFactory.newInstance("http://www.w3.org/2001/XMLSchema").newSchema(sources);
 
 		// Create a ThreadLocal to construct an XMLValidator for each thread
 		this.xmlValidators = ThreadLocal.withInitial( () ->
